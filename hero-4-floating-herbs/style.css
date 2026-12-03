@@ -1,0 +1,56 @@
+/* ---------- shared: header + buttons ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid #f2732b;outline-offset:3px}
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--nav-bg);color:var(--nav-ink);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.bar{max-width:1360px;margin:0 auto;padding:12px clamp(16px,4vw,36px);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.logo{display:block;height:48px;width:auto}
+.site-header nav ul{display:flex;gap:clamp(12px,1.5vw,26px);list-style:none;margin:0;padding:0}
+.site-header nav a{color:inherit;text-decoration:none;font-weight:600;font-size:.92rem;padding:6px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.site-header nav a:hover,.site-header nav a[aria-current]{border-color:var(--nav-accent)}
+.menu-btn{display:none;width:44px;height:44px;border:1.5px solid currentColor;border-radius:12px;background:transparent;color:inherit;cursor:pointer;place-content:center;gap:6px}
+.menu-btn span{display:block;width:20px;height:2px;background:currentColor;transition:transform .25s}
+.site-header.open .menu-btn span:first-child{transform:translateY(4px) rotate(45deg)}
+.site-header.open .menu-btn span:last-child{transform:translateY(-4px) rotate(-45deg)}
+@media(max-width:1120px){
+  .menu-btn{display:grid}
+  .site-header nav{position:absolute;left:0;right:0;top:100%;background:var(--nav-bg);display:none;padding:6px clamp(16px,4vw,36px) 18px}
+  .site-header.open nav{display:block}
+  .site-header nav ul{flex-direction:column;gap:2px}
+  .site-header nav a{display:block;padding:11px 0}
+}
+.btn{display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 1.5rem;border-radius:999px;font:700 1rem/1 inherit;text-decoration:none;cursor:pointer;border:2px solid transparent;transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- design 4: floating herb cluster ---------- */
+:root{--nav-bg:rgba(243,248,238,.9);--nav-ink:#12351f;--nav-accent:#f2732b;
+  --ink:#12351f;--muted:#4b6455;--green:#1f6b3a;--orange:#f2732b}
+body{background:#eef6ea;color:var(--ink);font-family:"Nunito",system-ui,sans-serif}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:clamp(16px,3vw,48px);padding:104px clamp(20px,6vw,104px) 48px;overflow:hidden;
+  background:radial-gradient(60% 70% at 72% 50%,#ffffff 0%,#e4f1de 55%,#d5e8cf 100%)}
+.copy{position:relative;z-index:2}
+h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(2.6rem,5.6vw,5.3rem);line-height:1.02;letter-spacing:-.015em;margin:0 0 22px;max-width:12ch;text-wrap:balance}
+.sub{font-size:clamp(1.02rem,1.35vw,1.22rem);line-height:1.6;color:var(--muted);max-width:44ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:#d95f18}
+.btn-outline{border-color:var(--green);color:var(--green);background:transparent}
+.btn-outline:hover{background:var(--green);color:#fff}
+.trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;font-weight:700;font-size:.92rem;color:var(--green)}
+.trust li::before{content:"\2713";margin-right:7px;font-weight:800;color:var(--orange)}
+.cluster{position:relative;width:100%;max-width:720px;aspect-ratio:1/1;justify-self:center}
+.halo{position:absolute;left:50%;top:52%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 68%)}
+.item{position:absolute;will-change:transform}
+.item svg{display:block;width:100%;height:auto;animation:float var(--dur,7s) ease-in-out var(--delay,0s) infinite alternate;transform:rotate(var(--rot,0deg));filter:drop-shadow(0 10px 14px rgba(18,53,31,.16))}
+.item.far svg{filter:blur(1.6px) drop-shadow(0 6px 8px rgba(18,53,31,.1));opacity:.85}
+.jar{left:34%;top:18%;width:32%;z-index:3}
+.jar svg{animation-duration:9s;transform:none}
+@keyframes float{from{translate:0 -8px}to{translate:0 10px}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:92px;gap:0}
+  .cluster{max-width:440px;margin-top:8px}
+  h1{max-width:14ch}
+}
